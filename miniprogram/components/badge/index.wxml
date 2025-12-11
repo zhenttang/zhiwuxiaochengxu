@@ -1,0 +1,5 @@
+<!--components/badge/index.wxml-->
+<view wx:if="{{label}}" class="badge {{className}}">
+  {{label}}
+</view>
+

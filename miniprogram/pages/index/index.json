@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "article-card": "../../components/article-card/index",
+    "badge": "../../components/badge/index",
+    "custom-tab-bar": "../../custom-tab-bar/index",
+    "filter-panel": "../../components/filter-panel/index"
+  },
+  "navigationBarTitleText": "Plant Zen 植语",
+  "navigationStyle": "default"
+}
+

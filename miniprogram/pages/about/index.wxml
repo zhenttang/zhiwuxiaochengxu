@@ -1,0 +1,39 @@
+<view class="page" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="logo">Z</view>
+  <text class="app-title">Plant Zen 植语</text>
+  <text class="app-badge">Version 1.0.2 Beta</text>
+
+  <view class="card-grid">
+    <view class="info-card" data-page="portfolio" bindtap="navigateToPage">
+      <image class="card-icon-img" src="/assets/icons/briefcase.svg" mode="aspectFit" />
+      <text class="card-title">找我开发</text>
+      <text class="card-desc">承接外包/定制</text>
+    </view>
+    <view class="info-card" data-page="sponsor" bindtap="navigateToPage">
+      <image class="card-icon-img" src="/assets/icons/coffee.svg" mode="aspectFit" />
+      <text class="card-title">赞助支持</text>
+      <text class="card-desc">请我喝咖啡</text>
+    </view>
+  </view>
+
+  <view class="list">
+    <view class="list-item" data-page="agreement" bindtap="navigateToPage">
+      <text>用户协议</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="list-item" data-page="policy" bindtap="navigateToPage">
+      <text>隐私政策</text>
+      <text class="arrow">›</text>
+    </view>
+    <view class="list-item" data-page="rate" bindtap="navigateToPage">
+      <text>去评分</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <text class="footer">
+    由 Plant Lab 
+    <image class="footer-heart" src="/assets/icons/heart.svg" mode="aspectFit" />
+    用心设计。版权所有 © 2025
+  </text>
+</view>

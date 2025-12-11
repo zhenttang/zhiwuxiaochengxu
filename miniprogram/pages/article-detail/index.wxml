@@ -1,0 +1,56 @@
+<view class="reader" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="top-bar">
+    <view class="nav-btn" bindtap="goBack">←</view>
+    <view class="top-actions">
+      <view class="nav-btn" bindtap="toggleBookmark">
+        <image class="nav-icon {{bookmarked.indexOf(article.id) > -1 ? 'nav-icon-active' : ''}}" src="/assets/icons/heart.svg" mode="aspectFit" />
+      </view>
+      <view class="nav-btn">
+        <image class="nav-icon" src="/assets/icons/share-2.svg" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="content" scroll-y show-scrollbar="false" wx:if="{{article}}">
+    <view class="cover-wrap">
+      <image class="cover" src="{{article.cover}}" mode="aspectFill" />
+      <view class="cover-gradient"></view>
+    </view>
+
+    <view class="article-header">
+      <view class="badge-row">
+        <view class="pill">文章</view>
+        <badge type="diff" value="{{article.difficulty}}" />
+      </view>
+      <text class="article-title">{{article.title}}</text>
+      <text class="article-subtitle">{{article.subtitle}}</text>
+
+      <view class="article-meta">
+        <view class="author">
+          <image class="author-avatar" src="https://api.dicebear.com/7.x/initials/svg?seed={{article.author}}" mode="aspectFill" />
+          <view class="author-text">
+            <text class="author-name">{{article.author}}</text>
+            <text class="author-date">{{article.date}}</text>
+          </view>
+        </view>
+        <view class="readtime">
+          <image class="meta-icon" src="/assets/icons/clock.svg" mode="aspectFit" />
+          <text>{{article.readTime}} 分钟阅读</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="article-body">
+      <block wx:for="{{article.content}}" wx:key="index" wx:for-item="item">
+        <view wx:if="{{item.type === 'heading'}}" class="section-heading">{{item.value}}</view>
+        <image wx:elif="{{item.type === 'image'}}" class="section-image" src="{{item.src || item.value}}" mode="widthFix" />
+        <view wx:elif="{{item.type === 'list'}}" class="section-list">
+          <view wx:for="{{item.items}}" wx:key="*this" class="list-item">• {{item}}</view>
+        </view>
+        <view wx:else class="section-text">
+          <rich-text-block nodes="{{item.nodes}}"></rich-text-block>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

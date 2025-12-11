@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "badge": "../../components/badge/index",
+    "rich-text-block": "../../components/rich-text-block/index"
+  },
+  "navigationStyle": "custom"
+}

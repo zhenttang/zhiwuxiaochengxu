@@ -1,0 +1,113 @@
+.filter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+}
+
+.mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(6rpx);
+}
+
+.panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 70%;
+  max-width: 520rpx;
+  background: var(--bg-secondary);
+  box-shadow: -8rpx 0 30rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+  animation: slideIn 0.25s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.panel-header {
+  padding: 32rpx 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.panel-title {
+  font-size: 36rpx;
+  font-family: serif;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.close-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 28rpx;
+}
+
+.panel-section {
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.section-title {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: var(--text-tertiary);
+  letter-spacing: 4rpx;
+  text-transform: uppercase;
+  margin-bottom: 20rpx;
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.chip {
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background: #f3f4f6;
+  color: #4b5563;
+  font-size: 24rpx;
+  transition: all 0.2s;
+}
+
+.chip-active {
+  background: var(--emerald-900);
+  color: #fff;
+  box-shadow: 0 12rpx 20rpx rgba(16, 185, 129, 0.25);
+}
+
+.panel-footer {
+  padding: 24rpx 28rpx;
+  margin-top: auto;
+  border-top: 1rpx solid var(--border-color);
+  background: #f9fafb;
+}
+
+.reset-btn {
+  width: 100%;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 26rpx;
+  font-weight: 600;
+}
+

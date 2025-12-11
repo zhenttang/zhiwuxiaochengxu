@@ -1,0 +1,16 @@
+<view class="page" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="summary">感谢以下 {{list.length}} 位朋友的支持</view>
+  <view class="list">
+    <block wx:for="{{list}}" wx:key="id" wx:for-index="idx">
+      <view class="item">
+        <view class="rank {{idx < 3 ? 'rank-top' : ''}}">{{idx + 1}}</view>
+        <view class="info">
+          <text class="name">{{item.name}}</text>
+          <text class="date">{{item.date}}</text>
+          <text wx:if="{{item.message}}" class="msg">{{item.message}}</text>
+        </view>
+        <view class="amount">{{item.amount}}</view>
+      </view>
+    </block>
+  </view>
+</view>

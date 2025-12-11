@@ -1,0 +1,27 @@
+<view class="page" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="section">
+    <view class="section-title">常见问题</view>
+    <view class="faq-list">
+      <block wx:for="{{faqs}}" wx:key="index">
+        <view class="faq-item">
+          <view class="faq-header" data-index="{{index}}" bindtap="toggleFaq">
+            <text class="faq-question">{{item.q}}</text>
+            <text class="faq-icon">{{openIndex === index ? '▲' : '▼'}}</text>
+          </view>
+          <view wx:if="{{openIndex === index}}" class="faq-answer">{{item.a}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">意见反馈</view>
+    <textarea 
+      class="feedback" 
+      placeholder="请详细描述您遇到的问题或建议..." 
+      value="{{feedback}}"
+      bindinput="onFeedbackInput"
+    />
+    <button class="submit-btn" bindtap="submitFeedback">提交反馈</button>
+  </view>
+</view>

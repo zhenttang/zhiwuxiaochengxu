@@ -1,0 +1,62 @@
+<view wx:if="{{show}}" class="filter-overlay" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="mask" bindtap="onClose"></view>
+  <view class="panel">
+    <view class="panel-header">
+      <text class="panel-title">筛选</text>
+      <view class="close-btn" bindtap="onClose">✕</view>
+    </view>
+
+    <view class="panel-section">
+      <view class="section-title">养护难度</view>
+      <view class="chip-group">
+        <block wx:for="{{difficulties}}" wx:key="*this">
+          <view 
+            class="chip {{localFilters.difficulty === item ? 'chip-active' : ''}}" 
+            data-value="{{item}}" 
+            bindtap="selectDifficulty"
+          >
+            <text>
+              {{item === 'All' ? '全部' : item === 'Easy' ? '新手' : item === 'Medium' ? '进阶' : '大神'}}
+            </text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="panel-section">
+      <view class="section-title">光照需求</view>
+      <view class="chip-group">
+        <block wx:for="{{sunlights}}" wx:key="*this">
+          <view 
+            class="chip {{localFilters.sunlight === item ? 'chip-active' : ''}}" 
+            data-value="{{item}}" 
+            bindtap="selectSunlight"
+          >
+            <text>
+              {{item === 'All' ? '全部' : item === 'High' ? '喜阳' : item === 'Medium' ? '适中' : '耐阴'}}
+            </text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="panel-section">
+      <view class="section-title">阅读时长</view>
+      <view class="chip-group">
+        <block wx:for="{{times}}" wx:key="*this">
+          <view 
+            class="chip {{localFilters.time === item ? 'chip-active' : ''}}" 
+            data-value="{{item}}" 
+            bindtap="selectTime"
+          >
+            <text>{{item === 'All' ? '全部' : item === 'Short' ? '短篇' : '长篇'}}</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="panel-footer">
+      <button class="reset-btn" bindtap="onReset">重置筛选</button>
+    </view>
+  </view>
+</view>

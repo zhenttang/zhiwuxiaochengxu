@@ -1,0 +1,27 @@
+<view class="page" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="section">
+    <view class="section-title">信息展示</view>
+    <view class="setting-row" data-field="publicProfile" bindtap="toggleSetting">
+      <view>
+        <view class="row-title">公开个人资料</view>
+        <view class="row-desc">其他用户可以查看您的花园</view>
+      </view>
+      <switch checked="{{userSettings.publicProfile}}" color="#059669" />
+    </view>
+    <view class="setting-row" data-field="showCollections" bindtap="toggleSetting">
+      <view>
+        <view class="row-title">展示收藏列表</view>
+        <view class="row-desc">允许好友查看您收藏的文章</view>
+      </view>
+      <switch checked="{{userSettings.showCollections}}" color="#059669" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">数据管理</view>
+    <view class="danger-card">
+      <view class="row-desc">清除缓存不会删除收藏记录，但需要重新加载图片。</view>
+      <button class="danger-btn" bindtap="clearCache">清除本地缓存 (24MB)</button>
+    </view>
+  </view>
+</view>

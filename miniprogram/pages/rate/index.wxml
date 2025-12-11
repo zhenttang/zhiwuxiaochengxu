@@ -1,0 +1,29 @@
+<view class="page" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="card">
+    <image class="emoji-img" src="{{rating >= 5 ? '/assets/icons/thumbs-up.svg' : rating >= 3 ? '/assets/icons/smile.svg' : '/assets/icons/star.svg'}}" mode="aspectFit" />
+    <view class="title">{{rating === 5 ? '太棒了！' : rating > 0 ? '谢谢反馈' : '给我们评分'}}</view>
+    <view class="desc">您的支持是我们前进的动力。喜欢 Plant Zen 吗？</view>
+
+    <view class="stars">
+      <block wx:for="{{stars}}" wx:key="*this">
+        <view 
+          class="star {{rating >= item ? 'active' : ''}}" 
+          data-value="{{item}}" 
+          bindtap="setRating"
+        >★</view>
+      </block>
+    </view>
+
+    <textarea 
+      class="feedback" 
+      placeholder="写点什么..." 
+      value="{{feedback}}"
+      bindinput="onFeedbackInput"
+    />
+
+    <button 
+      class="submit-btn {{rating > 0 ? 'submit-btn-active' : ''}}" 
+      bindtap="submitRate"
+    >提交评价</button>
+  </view>
+</view>

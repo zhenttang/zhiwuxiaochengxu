@@ -1,0 +1,23 @@
+<view class="page" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="card">
+    <view class="title">隐私保护指引</view>
+    <view class="subtitle">生效日期：2025年12月10日</view>
+
+    <view class="paragraph">我们深知个人信息对您的重要性，并会尽全力保护您的个人信息安全。</view>
+
+    <view class="section">
+      <view class="section-title">1. 我们如何收集信息</view>
+      <view class="paragraph">当您注册、登录、使用搜索功能或发表评论时，我们可能会收集您的昵称、头像、日志信息等。我们不会强制收集与服务无关的个人信息。</view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">2. 信息的存储与安全</view>
+      <view class="paragraph">我们会采取符合业界标准的安全防护措施，包括建立合理的制度规范、安全技术来防止您的个人信息遭到未经授权的访问使用、修改。</view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">3. 第三方 SDK 使用</view>
+      <view class="paragraph">为了提供更好的服务，我们可能会接入第三方服务商（如统计分析、分享组件等），他们可能会收集您的设备信息或网络位置信息。</view>
+    </view>
+  </view>
+</view>

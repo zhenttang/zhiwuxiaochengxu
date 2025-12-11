@@ -1,0 +1,27 @@
+<view class="page" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="header">
+    <view class="history" bindtap="goHistory">赞助历史 ›</view>
+  </view>
+
+  <view class="hero">
+    <view class="coffee">☕</view>
+    <view class="title">请开发者喝杯咖啡</view>
+    <view class="desc">您的支持将帮助我们持续维护服务器，并产出更多优质的植物科普内容。</view>
+  </view>
+
+  <view class="amount-grid">
+    <block wx:for="{{amounts}}" wx:key="*this">
+      <view 
+        class="amount-item {{selectedAmount === item ? 'active' : ''}}" 
+        data-amount="{{item}}" 
+        bindtap="selectAmount"
+      >{{item}}</view>
+    </block>
+  </view>
+
+  <button class="pay-btn" bindtap="payNow">立即支付 {{selectedAmount}}</button>
+
+  <view class="tips">
+    <text class="tips-text">* 支付将在安全环境中进行，Plant Zen 不会保存您的支付信息</text>
+  </view>
+</view>

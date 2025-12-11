@@ -1,0 +1,54 @@
+<scroll-view class="page" scroll-y data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="hero">
+    <view class="avatar-wrap">
+      <image class="avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" mode="aspectFill" />
+    </view>
+    <view class="hero-name">Plant Studio</view>
+    <view class="hero-role">全栈开发 / 小程序专家</view>
+    <view class="hero-tags">
+      <text class="hero-tag">5年经验</text>
+      <text class="hero-tag">30+ 项目</text>
+    </view>
+    <view class="hero-desc">专注于打造高品质的移动端应用与小程序。无论是电商、社区还是工具类应用，都能提供贴合的解决方案。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">我的服务</view>
+    <view class="service-grid">
+      <block wx:for="{{services}}" wx:key="title">
+        <view class="service-card">
+          <text class="service-icon">{{item.icon}}</text>
+          <text class="service-title">{{item.title}}</text>
+          <text class="service-desc">{{item.desc}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">技术栈</view>
+    <view class="chip-list">
+      <block wx:for="{{techStack}}" wx:key="*this">
+        <text class="chip">{{item}}</text>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">精选案例</view>
+    <block wx:for="{{cases}}" wx:key="title">
+      <view class="case-card">
+        <view class="case-header">
+          <text class="case-title">{{item.title}}</text>
+          <text class="case-tag">{{item.tag}}</text>
+        </view>
+        <view class="case-desc">{{item.desc}}</view>
+        <view class="case-stack">{{item.stack}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="contact">
+    <button class="contact-btn" bindtap="copyContact">联系我定制开发</button>
+  </view>
+</scroll-view>

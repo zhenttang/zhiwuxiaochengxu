@@ -1,0 +1,25 @@
+<view class="page" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="card">
+    <view class="title">Plant Zen 用户服务协议</view>
+    <view class="subtitle">最后更新日期：2025年12月10日</view>
+
+    <view class="paragraph">欢迎您使用 Plant Zen 植语。本协议是您与 Plant Zen 之间关于使用本服务所订立的协议。</view>
+
+    <view class="section">
+      <view class="section-title">1. 服务内容</view>
+      <view class="paragraph">Plant Zen 向用户提供植物百科查询、养护知识分享及个人花园管理等服务。我们保留随时变更、中断或终止部分或全部网络服务的权利。</view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">2. 用户行为规范</view>
+      <view class="paragraph">用户不得利用本服务制作、上传、复制、发送、传播包含法律法规禁止的内容。用户需对自己在 Plant Zen 上的行为承担法律责任。</view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">3. 知识产权声明</view>
+      <view class="paragraph">Plant Zen 提供的所有内容（包括但不限于文字、图片、音频、视频、图表等）的知识产权均归 Plant Zen 所有，未经授权不得擅自使用。</view>
+    </view>
+
+    <button class="primary-btn" bindtap="handleAgree">我已阅读并同意</button>
+  </view>
+</view>

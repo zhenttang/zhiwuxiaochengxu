@@ -1,0 +1,50 @@
+/* custom-tab-bar/index.wxss */
+.custom-tabbar {
+  height: 160rpx;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20rpx);
+  border-top: 1rpx solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  padding-bottom: 16rpx;
+  box-sizing: border-box;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  transition: all 0.3s;
+  color: #9CA3AF;
+}
+
+.tab-item-active {
+  color: #064e3b;
+  transform: scale(1.05);
+}
+
+.tab-icon-img {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.tab-label {
+  font-size: 18rpx;
+  font-weight: bold;
+  letter-spacing: 4rpx;
+  text-transform: uppercase;
+}
+
+/* 深色模式 */
+page[data-theme="dark"] .custom-tabbar {
+  background-color: rgba(17, 24, 39, 0.8);
+  border-top-color: rgba(55, 65, 81, 0.5);
+}
+

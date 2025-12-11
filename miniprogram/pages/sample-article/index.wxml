@@ -1,0 +1,22 @@
+<view class="page" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <view class="header">
+    <text class="category">{{article.category}}</text>
+    <text class="title">{{article.title}}</text>
+    <text class="author">作者：{{article.author}}</text>
+  </view>
+
+  <swiper class="banner" indicator-dots autoplay interval="4000" circular>
+    <block wx:for="{{article.images}}" wx:key="*this">
+      <swiper-item>
+        <image class="banner-img" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class="content">
+    <block wx:for="{{article.content}}" wx:key="*this">
+      <view wx:if="{{index === 0}}" class="summary">{{item}}</view>
+      <view wx:else class="paragraph">{{item}}</view>
+    </block>
+  </view>
+</view>

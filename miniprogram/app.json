@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/bookmarks/index",
+    "pages/settings/index",
+    "pages/article-detail/index",
+    "pages/privacy/index",
+    "pages/help/index",
+    "pages/about/index",
+    "pages/user-agreement/index",
+    "pages/privacy-policy/index",
+    "pages/rate/index",
+    "pages/portfolio/index",
+    "pages/sponsor/index",
+    "pages/sponsor-history/index",
+    "pages/sample-article/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "Plant Zen 植语",
+    "navigationBarBackgroundColor": "#FDFBF7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#E5E5E5",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#9CA3AF",
+    "selectedColor": "#064e3b",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "知识库",
+        "iconPath": "custom-tab-bar/placeholder.png",
+        "selectedIconPath": "custom-tab-bar/placeholder.png"
+      },
+      {
+        "pagePath": "pages/bookmarks/index",
+        "text": "收藏",
+        "iconPath": "custom-tab-bar/placeholder.png",
+        "selectedIconPath": "custom-tab-bar/placeholder.png"
+      },
+      {
+        "pagePath": "pages/settings/index",
+        "text": "我的",
+        "iconPath": "custom-tab-bar/placeholder.png",
+        "selectedIconPath": "custom-tab-bar/placeholder.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
+

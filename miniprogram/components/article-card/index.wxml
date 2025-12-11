@@ -1,0 +1,32 @@
+<!--components/article-card/index.wxml-->
+<view class="article-card" bindtap="onCardTap">
+  <view class="card-thumb">
+    <image class="thumb-image" src="{{article.cover}}" mode="aspectFill" />
+    <view class="thumb-badge">
+      <badge type="diff" value="{{article.difficulty}}" />
+    </view>
+  </view>
+  
+  <view class="card-content">
+    <view class="card-header">
+      <text class="card-title">{{article.title}}</text>
+      <text class="card-subtitle">{{article.subtitle}}</text>
+    </view>
+    
+    <view class="card-footer">
+      <view class="card-meta">
+        <view class="meta-item">
+          <image class="meta-icon" src="/assets/icons/sun.svg" mode="aspectFit" />
+          <text>{{article.sunlight === 'High' ? '喜阳' : article.sunlight === 'Low' ? '耐阴' : '适中'}}</text>
+        </view>
+        <view class="meta-item">
+          <image class="meta-icon" src="/assets/icons/clock.svg" mode="aspectFit" />
+          <text>{{article.readTime}}m</text>
+        </view>
+      </view>
+      <view class="card-bookmark {{isBookmarked ? 'bookmarked' : ''}}" bindtap="onBookmarkTap" catchtap="onBookmarkTap">
+        <image class="bookmark-icon" src="/assets/icons/heart.svg" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,233 @@
+<!--pages/index/index.wxml-->
+<view class="container" data-theme="{{darkMode ? 'dark' : 'light'}}">
+  <!-- Toast 提示 -->
+  <view wx:if="{{toast.show}}" class="toast">
+    <view class="toast-content">
+      <text>{{toast.message}}</text>
+    </view>
+  </view>
+
+  <!-- 主内容区 -->
+  <view class="main-content">
+    <!-- 知识库视图 -->
+    <view wx:if="{{activeTab === 'library'}}" class="library-view">
+      <!-- 左侧分类导航 -->
+      <view class="category-nav {{isSearchMode ? 'category-nav-hidden' : ''}}">
+        <view class="logo-circle">Z</view>
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="id"
+          class="category-item {{selectedCategory.id === item.id ? 'category-item-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="selectCategory"
+        >
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-label">{{item.enName.slice(0, 4)}}</text>
+          <view wx:if="{{selectedCategory.id === item.id}}" class="category-indicator"></view>
+        </view>
+      </view>
+
+      <!-- 右侧内容区 -->
+      <view class="content-area">
+        <!-- 头部 + 搜索 + 筛选 -->
+        <view class="header">
+          <view class="header-title">
+            <text class="title-text">{{isSearchMode ? '搜索' : selectedCategory.name}}</text>
+            <text class="title-subtitle">{{isSearchMode ? '查找植物' : '植物知识库'}}</text>
+          </view>
+        </view>
+
+        <view class="search-row">
+          <view class="search-box">
+            <image class="icon-img icon-search-img" src="/assets/icons/search.svg" mode="aspectFit" />
+            <input 
+              class="search-input"
+              placeholder="搜索植物..."
+              value="{{searchQuery}}"
+              bindinput="onSearchInput"
+              confirm-type="search"
+            />
+            <view wx:if="{{isSearchMode}}" class="search-clear" bindtap="clearSearch">
+              <image class="icon-img" src="/assets/icons/x.svg" mode="aspectFit" />
+            </view>
+          </view>
+          <view class="filter-btn" bindtap="showFilterPanel">
+            <image class="icon-img icon-img-lg" src="/assets/icons/filter.svg" mode="aspectFit" />
+          </view>
+        </view>
+
+        <!-- 文章列表 -->
+        <scroll-view class="article-list" scroll-y show-scrollbar="false">
+          <!-- 搜索模式 -->
+          <view wx:if="{{isSearchMode}}">
+            <view class="search-result-count">找到 {{filteredArticles.length}} 个结果</view>
+            <view wx:for="{{filteredArticles}}" wx:key="id" class="article-item">
+              <article-card 
+                article="{{item}}"
+                bookmarked="{{bookmarked}}"
+                bindopen="openArticle"
+                bindtoggleBookmark="toggleBookmark"
+              />
+            </view>
+        <view wx:if="{{filteredArticles.length === 0}}" class="empty-state">
+          <image class="empty-icon-img" src="/assets/icons/book-open.svg" mode="aspectFit" />
+          <text class="empty-text">没有找到相关植物</text>
+        </view>
+          </view>
+
+          <!-- 分类模式 -->
+          <view wx:else>
+            <view wx:for="{{selectedCategory.subCategories}}" wx:key="id" class="subcategory-section">
+              <view wx:if="{{subCategoryArticles[item.id] && subCategoryArticles[item.id].length > 0}}">
+                <view class="subcategory-header">
+                  <view class="divider"></view>
+                  <text class="subcategory-name">{{item.name}}</text>
+                  <view class="divider"></view>
+                </view>
+                <view wx:for="{{subCategoryArticles[item.id]}}" wx:for-item="article" wx:key="id" class="article-item">
+                  <article-card 
+                    article="{{article}}"
+                    bookmarked="{{bookmarked}}"
+                    bindopen="openArticle"
+                    bindtoggleBookmark="toggleBookmark"
+                  />
+                </view>
+              </view>
+            </view>
+            <view wx:if="{{filteredArticles.length === 0}}" class="empty-state">
+              <text class="empty-text">暂无符合条件的文章</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <!-- 收藏视图 -->
+    <view wx:if="{{activeTab === 'bookmarks'}}" class="bookmark-view">
+      <view class="bookmark-header">
+        <text class="bookmark-title">我的收藏</text>
+        <text class="bookmark-subtitle">已保存的文章和指南</text>
+        <view class="divider-line"></view>
+      </view>
+      <scroll-view class="bookmark-list" scroll-y show-scrollbar="false">
+        <view wx:for="{{articles}}" wx:key="id">
+          <view wx:if="{{bookmarked.indexOf(item.id) > -1}}" class="article-item">
+            <article-card 
+              article="{{item}}"
+              bookmarked="{{bookmarked}}"
+              bindopen="openArticle"
+              bindtoggleBookmark="toggleBookmark"
+            />
+          </view>
+        </view>
+        <view wx:if="{{bookmarked.length === 0}}" class="empty-state">
+          <image class="empty-icon-img" src="/assets/icons/bookmark.svg" mode="aspectFit" />
+          <text class="empty-text">还没有收藏任何文章</text>
+          <view class="explore-btn" bindtap="switchTab" data-tab="library">
+            <text>探索</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 设置视图 -->
+    <view wx:if="{{activeTab === 'settings'}}" class="settings-view">
+        <view class="settings-header">
+        <text class="settings-title">个人资料</text>
+        <image class="settings-icon-img" src="/assets/icons/settings.svg" mode="aspectFit" />
+      </view>
+      <view class="profile-card">
+        <view class="avatar-wrapper">
+          <image class="avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" />
+        </view>
+        <view class="profile-info">
+          <text class="profile-name">植物爱好者</text>
+          <view class="profile-badge">LV.3 园艺学徒</view>
+          <view class="profile-stats">
+            <view class="stat-item">
+              <text class="stat-value">12</text>
+              <text class="stat-label">收藏</text>
+            </view>
+            <view class="stat-item">
+              <text class="stat-value">5</text>
+              <text class="stat-label">关注</text>
+            </view>
+            <view class="stat-item">
+              <text class="stat-value">108m</text>
+              <text class="stat-label">阅读</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="settings-list">
+        <view class="settings-section">
+          <view class="setting-item" bindtap="toggleNotification">
+            <view class="setting-left">
+            <image class="setting-icon-img" src="/assets/icons/bell.svg" mode="aspectFit" />
+            <text class="setting-label">消息通知</text>
+            </view>
+            <view class="setting-right">
+              <text class="setting-status">{{userSettings.notifications ? '开启' : '关闭'}}</text>
+              <text class="setting-arrow">›</text>
+            </view>
+          </view>
+          <view class="setting-item" bindtap="toggleDarkModeSetting">
+            <view class="setting-left">
+            <image class="setting-icon-img" src="/assets/icons/moon.svg" mode="aspectFit" />
+            <text class="setting-label">深色模式</text>
+            </view>
+            <view class="setting-right">
+              <text class="setting-status">{{userSettings.darkMode ? '开启' : '关闭'}}</text>
+              <text class="setting-arrow">›</text>
+            </view>
+          </view>
+          <view class="setting-item" data-page="privacy" bindtap="openSubPage">
+            <view class="setting-left">
+            <image class="setting-icon-img" src="/assets/icons/shield.svg" mode="aspectFit" />
+            <text class="setting-label">隐私设置</text>
+            </view>
+            <view class="setting-right">
+              <text class="setting-arrow">›</text>
+            </view>
+          </view>
+        </view>
+        <view class="settings-section">
+          <view class="setting-item" data-page="help" bindtap="openSubPage">
+            <view class="setting-left">
+            <image class="setting-icon-img" src="/assets/icons/help-circle.svg" mode="aspectFit" />
+            <text class="setting-label">帮助与反馈</text>
+            </view>
+            <view class="setting-right">
+              <text class="setting-arrow">›</text>
+            </view>
+          </view>
+          <view class="setting-item" data-page="about" bindtap="openSubPage">
+            <view class="setting-left">
+            <image class="setting-icon-img" src="/assets/icons/book-open.svg" mode="aspectFit" />
+            <text class="setting-label">关于我们</text>
+            </view>
+            <view class="setting-right">
+              <text class="setting-arrow">›</text>
+            </view>
+          </view>
+        </view>
+        <view class="logout-btn" bindtap="logout">
+          <image class="logout-icon" src="/assets/icons/log-out.svg" mode="aspectFit" />
+          <text>退出登录</text>
+        </view>
+        <text class="version-text">Version 1.0.2 · Build 20251207</text>
+      </view>
+    </view>
+  </view>
+
+  <filter-panel 
+    show="{{showFilters}}" 
+    filters="{{filters}}" 
+    dark-mode="{{darkMode}}"
+    bindclose="closeFilterPanel" 
+    bindchange="onFilterChange"
+  />
+
+  <!-- 底部TabBar -->
+  <custom-tab-bar />
+</view>
